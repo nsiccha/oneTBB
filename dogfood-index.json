@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/oneTBB",
     "ref": "dogfood",
-    "sha": "4be3bb1fe16ebf1f4180dcf427c6d2701933f4cc"
+    "sha": "71d104d9a2699beea0e9f8d44276acbe77d735bf"
   },
   "upstream": {
     "repo": "uxlfoundation/oneTBB",
     "ref": "master",
-    "sha": "e497f2446c2edd37cf7b90ab8bbb5435e4690f72"
+    "sha": "4c5d4d78ca1e4ac150d6753dc2687bc63554f835"
   },
-  "prepared_at": "2026-11-21T11:37:42Z",
+  "prepared_at": "2026-11-28T13:29:01Z",
   "problems": [
     {
       "id": "allocator-ownership",
@@ -47,6 +47,22 @@
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "base": "4c5d4d78ca1e4ac150d6753dc2687bc63554f835",
+          "native_build": "Ubuntu 26.04.1 LTS x86-64, GCC 15.2.0, CMake Release",
+          "tests": [
+            "CTest test_malloc_whitebox",
+            "CTest test_malloc_pools",
+            "CTest test_scalable_allocator",
+            "CTest test_global_control",
+            "CTest test_tbb_shutdown",
+            "CTest test_concurrent_vector",
+            "CTest test_destructor_exceptions (the grouped run and its 12 termination cases)",
+            "CTest test_flow_graph"
+          ],
+          "result": "passed",
+          "detail": "All 20 CTest entries passed on Linux. Allocator whitebox passed 8 cases, memory pools 14, scalable allocator 6, global control 11, process shutdown 1, concurrent vector 16 and flow graph 5. The destructor exception test, new in this upstream merge, passed its 12 propagation cases and its 12 termination cases. The two allocator commits reproduced the tested tree when applied to upstream master. Tested dogfood commit 71d104d9a2699beea0e9f8d44276acbe77d735bf. The macOS application in issue #210 remains untested."
+        },
         {
           "base": "e497f2446c2edd37cf7b90ab8bbb5435e4690f72",
           "result": "passed",
