@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/oneTBB",
     "ref": "dogfood",
-    "sha": "816aeae796bc3d483a685bad3614e343782e09a0"
+    "sha": "23e4344f1dab6a6096627c1f38a35e8d2e71d132"
   },
   "upstream": {
     "repo": "uxlfoundation/oneTBB",
     "ref": "master",
-    "sha": "15c12ba92ed93343bfd67ca062a0bd1c18bc4178"
+    "sha": "13dc34667c6ab1ea12911bf65d32756652275ff9"
   },
-  "prepared_at": "2026-12-12T19:44:11Z",
+  "prepared_at": "2026-12-20T12:49:58Z",
   "problems": [
     {
       "id": "allocator-ownership",
@@ -47,6 +47,26 @@
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "tests": [
+            "CTest test_malloc_whitebox",
+            "CTest test_malloc_pools",
+            "CTest test_scalable_allocator",
+            "CTest test_global_control",
+            "CTest test_tbb_shutdown",
+            "CTest test_concurrent_vector",
+            "CTest test_destructor_exceptions (the grouped run and its 12 termination cases)",
+            "CTest test_flow_graph",
+            "CTest test_resource_limited_node",
+            "CTest test_numa_allocation",
+            "CTest test_numa_allocation_whitebox",
+            "CTest test_tbb_header"
+          ],
+          "detail": "All 24 selected CTest cases passed, including allocator, shutdown, exception, resource limit, NUMA and public header checks. Both allocator patches replayed onto upstream with the same tree as the merge. The run covered Linux only. Tested dogfood commit 23e4344f1dab6a6096627c1f38a35e8d2e71d132.",
+          "native_build": "Ubuntu 24.04.5 LTS x86_64, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, cmake version 3.28.3 Release",
+          "result": "passed",
+          "base": "13dc34667c6ab1ea12911bf65d32756652275ff9"
+        },
         {
           "base": "15c12ba92ed93343bfd67ca062a0bd1c18bc4178",
           "tests": [
