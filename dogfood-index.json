@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/oneTBB",
     "ref": "dogfood",
-    "sha": "23e4344f1dab6a6096627c1f38a35e8d2e71d132"
+    "sha": "f2a8cfe6f40d62de37fc569145fcdacf1891ec2f"
   },
   "upstream": {
     "repo": "uxlfoundation/oneTBB",
     "ref": "master",
-    "sha": "13dc34667c6ab1ea12911bf65d32756652275ff9"
+    "sha": "ad6a3a59dc385370a9a648b5e78fbb47c759e26c"
   },
-  "prepared_at": "2026-12-20T12:49:58Z",
+  "prepared_at": "2026-12-26T12:00:58Z",
   "problems": [
     {
       "id": "allocator-ownership",
@@ -47,6 +47,15 @@
       "depends_on": [],
       "requires": [],
       "validation": [
+        {
+          "base": "ad6a3a59dc385370a9a648b5e78fbb47c759e26c",
+          "tests": [
+            "Compare the six changed files with the previous build inputs",
+            "Replay both allocator commits on upstream and compare the resulting Git tree"
+          ],
+          "result": "passed",
+          "detail": "The tree matched exactly. Only documentation and contribution files changed. The 24 selected Linux CTests passed on 23e4344f on 20 December. No new build, CTest or macOS run was performed for this merge. Tested dogfood commit f2a8cfe6f40d62de37fc569145fcdacf1891ec2f."
+        },
         {
           "tests": [
             "CTest test_malloc_whitebox",
